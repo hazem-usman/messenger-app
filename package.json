@@ -1,0 +1,32 @@
+{
+  "name": "cps490-26f-usmanh2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UD-CPS490-26F/cps490-26f-usmanh2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/UD-CPS490-26F/cps490-26f-usmanh2/issues"
+  },
+  "homepage": "https://github.com/UD-CPS490-26F/cps490-26f-usmanh2#readme",
+  "private": "true",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "allowScripts": {
+    "bcrypt@6.0.0": true
+  }
+}

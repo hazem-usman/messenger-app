@@ -1,0 +1,43 @@
+@startuml
+
+hide footbox
+
+actor "Registered User A" as UserA
+boundary "Messenger Interface" as Interface
+control "Manage Conversation" as Conversation
+database "Conversation Data" as ConversationData
+control "Process Message" as Message
+database "Message and Timestamp Data" as MessageData
+actor "Registered User B" as UserB
+
+UserA -> Interface : request private conversation
+Interface -> Conversation : conversation request
+Conversation -> ConversationData : conversation lookup
+ConversationData --> Conversation : stored conversation information
+
+alt existing conversation
+    Conversation -> Interface : conversation information
+
+else new conversation
+    Conversation -> ConversationData : create new conversation
+    ConversationData --> Conversation : stored conversation information
+    Conversation -> Interface : conversation created
+end
+
+Interface -> UserA : conversation information
+
+UserA -> Interface : send message
+Interface -> Conversation : message
+Conversation -> Message : message
+
+alt message processed successfully
+    Message -> MessageData : message and timestamp
+    MessageData --> Message : stored message
+    Message -> UserB : message
+
+else message processing fails
+    Message -> Interface : message processing failure
+    Interface -> UserA : error message
+end
+
+@enduml

@@ -1,0 +1,23 @@
+# VS Code
+.vscode/
+
+# Windows/macOS files
+Thumbs.db
+.DS_Store
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Logs
+*.log
+
+# Local database files
+data/

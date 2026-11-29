@@ -1,0 +1,34 @@
+@startuml
+
+top to bottom direction
+
+actor "Registered User" as User
+
+rectangle "Manage User Account" as Account
+database "User Information Data" as UserData
+
+rectangle "Manage Conversation" as Conversation
+database "Conversation Data" as ConversationData
+
+rectangle "Process Message" as Message
+database "Message and Timestamp Data" as MessageData
+
+User --> Account : registration / login information
+Account --> UserData : user information
+UserData --> Account : stored user information
+Account --> User : account status
+
+Account --> Conversation : authenticated user
+
+User --> Conversation : conversation request
+Conversation --> ConversationData : conversation information
+ConversationData --> Conversation : stored conversation information
+Conversation --> User : conversation information
+
+User --> Conversation : message
+Conversation --> Message : message
+Message --> MessageData : message and timestamp
+MessageData --> Message : stored message history
+Message --> User : messages
+
+@enduml
